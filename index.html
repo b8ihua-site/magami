@@ -133,12 +133,12 @@
 
   <script>
     const menus = {
-      1: { name: "月曜日", image: "https://b8ihua-site.github.io/a/mon.PNG", items: ["牛肉スキヤキ風","焼サケ","野菜コロッケ","春雨マヨサラ","きゅうり酢のもの"] },
-      2: { name: "火曜日", image: "https://b8ihua-site.github.io/a/tue.PNG", items: ["ハンバーグ","イカフライ","肉じゃが","春雨マヨサラ","きゅうり酢のもの"] },
-      3: { name: "水曜日", image: "https://b8ihua-site.github.io/a/wed.PNG", items: ["とりのカラアゲ","ナスの揚げびたし","きんぴらごぼう","春雨マヨサラ","きゅうり酢のもの"] },
-      4: { name: "木曜日", image: "https://b8ihua-site.github.io/a/thu.PNG", items: ["豚肉と野菜炒め","エビフライ","かみなりコンニャク","ポテトサラダ","きゅうり酢のもの"] },
-      5: { name: "金曜日", image: "https://b8ihua-site.github.io/a/fri.PNG", items: ["チキンカツ","焼サケ","大根の煮物","春雨マヨサラ","きゅうり酢のもの"] },
-      6: { name: "土曜日", image: "https://b8ihua-site.github.io/a/sat.PNG", items: ["ハンバーグ","エビフライ","肉じゃが","春雨マヨサラ","きゅうり酢のもの"] }
+      1: { name: "月曜日", image: "https://b8ihua-site.github.io/a/mon.PNG", items: ["牛肉スキヤキ風","焼サケ","野菜コロッケ","春雨マヨネーズサラダ","きゅうりの酢の物"] },
+      2: { name: "火曜日", image: "https://b8ihua-site.github.io/a/tue.PNG", items: ["ハンバーグ","イカフライ","肉じゃが","春雨マヨネーズサラダ","きゅうりの酢の物"] },
+      3: { name: "水曜日", image: "https://b8ihua-site.github.io/a/wed.PNG", items: ["とりのカラアゲ","ナスの揚げびたし","きんぴらごぼう","春雨マヨネーズサラダ","きゅうりの酢の物"] },
+      4: { name: "木曜日", image: "https://b8ihua-site.github.io/a/thu.PNG", items: ["豚肉と野菜炒め","エビフライ","かみなりコンニャク","ポテトサラダ","きゅうりの酢の物"] },
+      5: { name: "金曜日", image: "https://b8ihua-site.github.io/a/fri.PNG", items: ["チキンカツ","焼サケ","大根の煮物","春雨マヨネーズサラダ","きゅうりの酢の物"] },
+      6: { name: "土曜日", image: "https://b8ihua-site.github.io/a/sat.PNG", items: ["ハンバーグ","エビフライ","肉じゃが","春雨マヨネーズサラダ","きゅうりの酢の物"] }
     };
 
     function getJST() {
@@ -176,7 +176,7 @@
       } else if (now <= close) {
         statusEl.textContent = `閉店まであと ${minutesDiff(now, close)} 分`;
       } else {
-        statusEl.textContent = "今日の営業は終了しました";
+        statusEl.textContent = "本日の営業は終了しました";
         statusEl.classList.add("closed");
       }
 
