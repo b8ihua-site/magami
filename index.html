@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>まがみ 日替わり弁当</title>
+  <style>
+    :root {
+      --main-color: #FFD100; /* 元気なイエロー */
+      --accent-color: #FF6B00; /* 美味しそうなオレンジ */
+      --bg-color: #FFF9E1; /* 優しいクリーム色 */
+      --text-color: #442200; /* 濃いブラウン（黒より柔らかい） */
+    }
+
+    body {
+      font-family: "Kosugi Maru", sans-serif;
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 30px 50px;
+      color: var(--text-color);
+      line-height: 1.4;
+    }
+
+    /* タイトル画像 */
+    .header-img {
+      width: 80%;
+      max-width: 500px;
+      display: block;
+      margin: 0 auto 30px;
+      filter: drop-shadow(5px 5px 0px rgba(0,0,0,0.1));
+    }
+
+    /* 共通カードスタイル */
+    .card {
+      
+      margin: 0 auto 30px;
+      background: #ffffff;
+      border: 4px solid var(--text-color);
+      border-radius: 40px;
+      box-shadow: 10px 10px 0px var(--main-color);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    /* ステータス（開店・閉店） */
+    .status-card {
+      background: var(--main-color);
+      color: var(--text-color);
+      text-align: center;
+      font-size: 38px;
+      font-weight: bold;
+      padding: 15px;
+      border: 4px solid var(--text-color);
+      border-radius: 100px; /* カプセル型 */
+      margin-bottom: 30px;
+      box-shadow: 6px 6px 0px var(--text-color);
+    }
+
+    .closed {
+      background-color: #FF8888;
+      color: white;
+    }
+
+    /* 曜日のバッジ */
+    .weekday-badge {
+      display: inline-block;
+      background: var(--accent-color);
+      color: white;
+      padding: 5px 30px;
+      border-radius: 50px;
+      font-size: 40px;
+      margin-bottom: 15px;
+      
+    }
+
+    .image-card {
+      text-align: center;
+    }
+
+    .image-card img {
+      width: 100%;
+      border-radius: 20px;
+      
+    }
+
+    /* メニューリスト */
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-list li {
+      font-size: 42px;
+      padding: 15px 0;
+      border-bottom: 3px dashed #FFD100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-list li::before {
+      content: "";
+      margin-right: 15px;
+      font-size: 0.8em;
+    }
+
+/
+    
+    
+  </style>
+</head>
+<body>
+
+  <img src="https://b8ihua-site.github.io/a/magami_title.PNG" class="header-img" alt="まがみ">
+
+  <div id="status" class="status-card"></div>
+
+  <div id="imageCard" class="card image-card" style="display:none;">
+    <div class="weekday-badge" id="weekday"></div>
+    <img id="bentoImage" alt="日替わり弁当">
+  </div>
+
+  <div class="card" id="menuContainer" style="display:none;">
+    <ul id="menu" class="menu-list"></ul>
+  </div>
+
+  <script>
+    const menus = {
+      1: { name: "月曜日", image: "https://b8ihua-site.github.io/a/mon.PNG", items: ["牛肉スキヤキ風","焼サケ","野菜コロッケ","春雨マヨサラ","きゅうり酢のもの"] },
+      2: { name: "火曜日", image: "https://b8ihua-site.github.io/a/tue.PNG", items: ["ハンバーグ","イカフライ","肉じゃが","春雨マヨサラ","きゅうり酢のもの"] },
+      3: { name: "水曜日", image: "https://b8ihua-site.github.io/a/wed.PNG", items: ["とりのカラアゲ","ナスの揚げびたし","きんぴらごぼう","春雨マヨサラ","きゅうり酢のもの"] },
+      4: { name: "木曜日", image: "https://b8ihua-site.github.io/a/thu.PNG", items: ["豚肉と野菜炒め","エビフライ","かみなりコンニャク","ポテトサラダ","きゅうり酢のもの"] },
+      5: { name: "金曜日", image: "https://b8ihua-site.github.io/a/fri.PNG", items: ["チキンカツ","焼サケ","大根の煮物","春雨マヨサラ","きゅうり酢のもの"] },
+      6: { name: "土曜日", image: "https://b8ihua-site.github.io/a/sat.PNG", items: ["ハンバーグ","エビフライ","肉じゃが","春雨マヨサラ","きゅうり酢のもの"] }
+    };
+
+    function getJST() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utc + 9 * 60 * 60000);
+    }
+
+    function minutesDiff(a, b) {
+      return Math.ceil((b - a) / 60000);
+    }
+
+    const now = getJST();
+    const day = now.getDay();
+
+    const statusEl = document.getElementById("status");
+    const menuEl = document.getElementById("menu");
+    const menuContainer = document.getElementById("menuContainer");
+    const imageCard = document.getElementById("imageCard");
+    const imageEl = document.getElementById("bentoImage");
+    const weekdayEl = document.getElementById("weekday");
+
+    if (day === 0) {
+      statusEl.textContent = "日曜日は定休日です ";
+      statusEl.classList.add("closed");
+    } else {
+      const open = new Date(now);
+      open.setHours(6, 30, 0, 0);
+
+      const close = new Date(now);
+      close.setHours(15, 0, 0, 0);
+
+      if (now < open) {
+        statusEl.textContent = `開店まであと ${minutesDiff(now, open)} 分`;
+      } else if (now <= close) {
+        statusEl.textContent = `閉店まであと ${minutesDiff(now, close)} 分`;
+      } else {
+        statusEl.textContent = "今日の営業は終了しました";
+        statusEl.classList.add("closed");
+      }
+
+      const today = menus[day];
+      imageCard.style.display = "block";
+      menuContainer.style.display = "block";
+      weekdayEl.textContent = today.name;
+      imageEl.src = today.image;
+
+      const icons = ["🍱", "✨", "🥢", "😋", "🥗"];
+      today.items.forEach((item, index) => {
+        const li = document.createElement("li");
+        // アイコンを少しバラけさせる
+        const icon = icons[index % icons.length];
+        li.style.listStyle = "none";
+        li.textContent = item;
+        menuEl.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
